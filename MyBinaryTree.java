@@ -21,24 +21,24 @@ public class MyBinaryTree<K extends Comparable<K>> {
         if (current == null) {
             return new MyBinaryNode<>(key);
         }
-        
         int compareResult = key.compareTo(current.key);
-        
         if (compareResult < 0) {
             current.left = addRecursive(current.left, key);
         } else if (compareResult > 0) {
             current.right = addRecursive(current.right, key);
         }
-        
         return current;
     }
 
-    public void printInOrder(MyBinaryNode<K> node) {
-        if (node != null) {
-            printInOrder(node.left);
-            System.out.print(node.key + " ");
-            printInOrder(node.right);
+    public int getSize() {
+        return this.getSizeRecursive(root);
+    }
+
+    private int getSizeRecursive(MyBinaryNode<K> current) {
+        if (current == null) {
+            return 0;
         }
+        return 1 + getSizeRecursive(current.left) + getSizeRecursive(current.right);
     }
 
     public MyBinaryNode<K> getRoot() {
@@ -51,9 +51,25 @@ public class MyBinaryTree<K extends Comparable<K>> {
         binaryTree.add(56);
         binaryTree.add(30);
         binaryTree.add(70);
+        binaryTree.add(22);
+        binaryTree.add(40);
+        binaryTree.add(11);
+        binaryTree.add(3);
+        binaryTree.add(16);
+        binaryTree.add(60);
+        binaryTree.add(95);
+        binaryTree.add(65);
+        binaryTree.add(63);
+        binaryTree.add(67);
 
-        System.out.println("BST Created successfully.");
-        System.out.print("In-order traversal: ");
-        binaryTree.printInOrder(binaryTree.getRoot());
+        int size = binaryTree.getSize();
+        System.out.println("Binary Tree created with the provided figure nodes.");
+        System.out.println("Total number of nodes (Size): " + size);
+        
+        if (size == 13) {
+            System.out.println("Verification Successful: All 13 nodes are present.");
+        } else {
+            System.out.println("Verification Failed: Expected 13 nodes.");
+        }
     }
 }
