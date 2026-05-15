@@ -35,41 +35,43 @@ public class MyBinaryTree<K extends Comparable<K>> {
     }
 
     private int getSizeRecursive(MyBinaryNode<K> current) {
-        if (current == null) {
-            return 0;
-        }
+        if (current == null) return 0;
         return 1 + getSizeRecursive(current.left) + getSizeRecursive(current.right);
     }
 
-    public MyBinaryNode<K> getRoot() {
-        return root;
+    public boolean search(K key) {
+        return searchRecursive(root, key);
+    }
+
+    private boolean searchRecursive(MyBinaryNode<K> current, K key) {
+        if (current == null) {
+            return false;
+        }
+        if (key.equals(current.key)) {
+            return true;
+        }
+
+        int compareResult = key.compareTo(current.key);
+        return searchRecursive((compareResult < 0 ? current.left : current.right), key);
     }
 
     public static void main(String[] args) {
         MyBinaryTree<Integer> binaryTree = new MyBinaryTree<>();
 
-        binaryTree.add(56);
-        binaryTree.add(30);
-        binaryTree.add(70);
-        binaryTree.add(22);
-        binaryTree.add(40);
-        binaryTree.add(11);
-        binaryTree.add(3);
-        binaryTree.add(16);
-        binaryTree.add(60);
-        binaryTree.add(95);
-        binaryTree.add(65);
-        binaryTree.add(63);
-        binaryTree.add(67);
+        int[] nodes = {56, 30, 70, 22, 40, 11, 3, 16, 60, 95, 65, 63, 67};
+        for (int value : nodes) binaryTree.add(value);
 
-        int size = binaryTree.getSize();
-        System.out.println("Binary Tree created with the provided figure nodes.");
-        System.out.println("Total number of nodes (Size): " + size);
-        
-        if (size == 13) {
-            System.out.println("Verification Successful: All 13 nodes are present.");
+        System.out.println("Total number of nodes (Size): " + binaryTree.getSize());
+
+        int searchKey = 63;
+        boolean isFound = binaryTree.search(searchKey);
+
+        if (isFound) {
+            System.out.println("Node " + searchKey + " found in the Binary Tree.");
         } else {
-            System.out.println("Verification Failed: Expected 13 nodes.");
+            System.out.println("Node " + searchKey + " NOT found in the Binary Tree.");
         }
+        
+        System.out.println("Search Result for 100: " + binaryTree.search(100));
     }
 }
